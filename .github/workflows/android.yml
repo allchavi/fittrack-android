@@ -1,0 +1,32 @@
+name: FitTrack Android
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: ./gradlew testDebugUnitTest assembleDebug assembleDebugAndroidTest
+      - name: Enable KVM
+        run: sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          script: bash capture.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FitTrack-results
+          path: |
+            results
+            app/build/test-results/testDebugUnitTest/*.xml
