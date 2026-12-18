@@ -27,6 +27,10 @@ class WorkoutUiTest {
     @Test fun roundTrip() {
         ui.onAllNodesWithText("Приседания").onFirst().performClick()
         ui.onNodeWithText("ТЕХНИКА  /  02").assertExists()
+        if (InstrumentationRegistry.getArguments().getString("wide") == "true") {
+            ui.onNodeWithTag("check1").assertIsDisplayed()
+            ui.onNodeWithText("ТЕХНИКА  /  02").assertIsDisplayed()
+        }
         shot("detail")
         ui.onNodeWithText("Назад").performClick()
         ui.onNodeWithTag("check1").assertExists()

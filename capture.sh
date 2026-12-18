@@ -19,9 +19,9 @@ sleep 2
 adb shell settings put system user_rotation 1
 sleep 3
 adb exec-out screencap -p > results/landscape.png
-adb shell wm density 320
+adb shell wm density 240
 sleep 3
-run_tests -e class 'ru.fittrack.WorkoutUiTest#roundTrip' | tee results/wide.txt
+run_tests -e wide true -e class 'ru.fittrack.WorkoutUiTest#roundTrip' | tee results/wide.txt
 adb pull /sdcard/Android/data/ru.fittrack/files/detail.png results/wide.png
 adb logcat -d -s FitLifecycle:D > results/lifecycle.txt
 grep -F 'OK (5 tests)' results/tests.txt
